@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HBD My Love!</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fff0f3;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            touch-action: none;
+            position: relative; /* สำคัญสำหรับให้หัวใจลอยอยู่ข้างหลัง */
+        }
+
+        /* ----- เริ่มส่วนหัวใจลอยพื้นหลัง ----- */
+        .heart-bg {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.3); /* สีชมพูจางๆ */
+            animation: floatHeart 15s linear infinite;
+            z-index: 1; /* อยู่หลังการ์ดหลัก */
+        }
+
+        /* กำหนดขนาดและอนิเมชั่นหัวใจหลายๆ ขนาด */
+        .heart-bg:nth-child(1) { left: 10%; font-size: 30px; animation-duration: 20s; }
+        .heart-bg:nth-child(2) { left: 20%; font-size: 20px; animation-delay: 2s; animation-duration: 18s; }
+        .heart-bg:nth-child(3) { left: 35%; font-size: 40px; animation-delay: 4s; animation-duration: 25s; }
+        .heart-bg:nth-child(4) { left: 50%; font-size: 15px; animation-delay: 0s; animation-duration: 12s; }
+        .heart-bg:nth-child(5) { left: 65%; font-size: 35px; animation-delay: 3s; animation-duration: 22s; }
+        .heart-bg:nth-child(6) { left: 80%; font-size: 25px; animation-delay: 5s; animation-duration: 19s; }
+        .heart-bg:nth-child(7) { left: 90%; font-size: 30px; animation-delay: 1s; animation-duration: 16s; }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* ----- จบส่วนหัวใจลอยพื้นหลัง ----- */
+
+        #main-card {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9); /* ทำให้การ์ดใสนิดๆ เห็นหัวใจข้างหลัง */
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            width: 80%;
+            max-width: 320px;
+            transition: all 0.5s ease;
+            z-index: 5; /* อยู่ข้างหน้าหัวใจ */
+        }
+        h1 { color: #ff4d6d; font-size: 22px; }
+        .gift-img { width: 140px; margin: 10px 0; border-radius: 10px; }
+        .btn-group { 
+            margin-top: 20px; 
+            display: flex; 
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            min-height: 120px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #yesBtn {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            color: white;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            white-space: normal;
+            max-width: 100%;
+            line-height: 1.4;
+        }
+        #noBtn {
+            background-color: #eee;
+            color: #999;
+            position: fixed;
+            z-index: 999;
+        }
+
+        #wish-message {
+            display: none;
+            position: absolute;
+            text-align: center;
+            padding: 20px;
+            width: 90%;
+            animation: fadeIn 1.2s ease forwards;
+            z-index: 5;
+        }
+        #wish-message h2 { color: #ff4d6d; font-size: 28px; }
+        #wish-message p { color: #594d5b; font-size: 18px; line-height: 1.6; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg">💖</div>
+    <div class="heart-bg">❤️</div>
+    <div class="heart-bg">💖</div>
+    <div class="heart-bg">💗</div>
+    <div class="heart-bg">❤️</div>
+    <div class="heart-bg">💖</div>
+    <div class="heart-bg">💗</div>
+    <div id="main-card">
+        <h1>Happy Birthday Warunya 🎂</h1>
+        <p id="sub-text">รักกันป่าวว้าาาา? ตอบดีๆ !!!!</p>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYWxjNGVlejd1YnV1dWUyM2VhOXg5M3RveHV6YmxucTBxZWZoMzVsZiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Zl7u48zLVFgLpRwq6f/giphy.gif" class="gift-img">
+        <div class="btn-group">
+            <button id="yesBtn" onclick="celebrate()">รักที่สุด! 💓</button>
+            <button id="noBtn">ไม่รัก 😭</button>
+        </div>
+    </div>
+
+    <div id="wish-message">
+        <h2>HBD นะคร้าบใบฟาง 💓</h2>
+        <p>มีความสุขมากๆนะ ปีนี้อายุ 18 แล่วเด้อ<br>
+            พรุ้งนี้ก็จะสอบแล้ว ขอให้พรุ้งนี้ใบฟางสอบได้ กามั่วก็ถูก 555555 ไปทำบุญมารอบนีี้ คะแนนดีแน่นอน<br>
+            พรุ้งนี้ตอนเย็นก็จะได้ไปริมน้้ำแล้วนะอิอิ กุจารอจนมึงสอบเสร็จเลยน้าา<br>
+            ส่วนตอนนี้อะนะ คิดถึงมากกกกอยากเจอสุดๆเลยหล่ะ คิดถึงแบบบรรยายออกมาเป็นคำพูดไม่ได้อะนะะ<br>
+            <b>สุดท้ายนี้ก็ รักใบฟางที่สุดเลยน้าาาาาา!!!!! 💖🌹</b></p>
+        <img src="img/baiii.png" style="width:120px; margin-top:20px;">
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainCard = document.getElementById('main-card');
+        const wishMessage = document.getElementById('wish-message');
+
+        let clickCount = 0;
+        let scale = 1;
+
+        function moveNoButton() {
+            clickCount++; 
+
+            const padding = 20;
+            const maxWidth = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxHeight = window.innerHeight - noBtn.offsetHeight - padding;
+            const randomX = Math.floor(Math.random() * (maxWidth - padding)) + padding;
+            const randomY = Math.floor(Math.random() * (maxHeight - padding)) + padding;
+
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+
+            scale += 0.15;
+            yesBtn.style.transform = `scale(${scale})`;
+
+            if (clickCount >= 8) {
+                yesBtn.innerText = "ชิๆๆๆ ไม่รักแล่วววว 😭";
+            } else if (clickCount >= 5) {
+                yesBtn.innerText = "จะไปหาสาวอื่นละนะถ้ายังไม่รักกัน 😠";
+            } else if (clickCount >= 2) {
+                yesBtn.innerText = "ทำไม ไม่รักกันแล้วเหรอ 😢";
+            }
+        }
+
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveNoButton(); });
+        noBtn.addEventListener('click', moveNoButton);
+
+        function celebrate() {
+            mainCard.style.opacity = '0';
+            noBtn.style.display = 'none';
+            
+            setTimeout(() => {
+                mainCard.style.display = 'none';
+                wishMessage.style.display = 'block';
+                
+                confetti({
+                    particleCount: 200,
+                    spread: 80,
+                    origin: { y: 0.6 },
+                    colors: ['#ff4d6d', '#ffccd5', '#ffffff']
+                });
+            }, 500);
+        }
+
+        window.onload = () => {
+            const rect = yesBtn.getBoundingClientRect();
+            noBtn.style.left = (rect.left) + "px";
+            noBtn.style.top = (rect.bottom + 20) + "px";
+        };
+    </script>
+
+</body>
+</html>
